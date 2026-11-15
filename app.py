@@ -21,13 +21,13 @@ st.set_page_config(
 # ============================================================
 BASE_DIR = Path(__file__).resolve().parent
 
-TRAINING_FILE = BASE_DIR / "Training.csv"
-MODEL_FILE = BASE_DIR / "svc.pkl"
-DESCRIPTION_FILE = BASE_DIR / "description.csv"
-PRECAUTIONS_FILE = BASE_DIR / "precautions_df.csv"
-MEDICATIONS_FILE = BASE_DIR / "medications.csv"
-DIETS_FILE = BASE_DIR / "diets.csv"
-WORKOUT_FILE = BASE_DIR / "workout_df.csv"
+TRAINING_FILE = BASE_DIR /'Data'/"Training.csv"
+MODEL_FILE = BASE_DIR / 'Data'/"svc.pkl"
+DESCRIPTION_FILE = BASE_DIR / 'Data'/"description.csv"
+PRECAUTIONS_FILE = BASE_DIR / 'Data'/"precautions_df.csv"
+MEDICATIONS_FILE = BASE_DIR / 'Data'/"medications.csv"
+DIETS_FILE = BASE_DIR / 'Data'/"diets.csv"
+WORKOUT_FILE = BASE_DIR / 'Data'/"workout_df.csv"
 
 
 # ============================================================
@@ -211,7 +211,7 @@ st.markdown(
     }
     </style>
     """,
-    unsafe_allow_=True,
+    unsafe_allow_html=True
 )
 
 
