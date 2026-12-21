@@ -30,9 +30,9 @@ DIETS_FILE = BASE_DIR / 'Data'/"diets.csv"
 WORKOUT_FILE = BASE_DIR / 'Data'/"workout_df.csv"
 
 
-# ============================================================
+
 # Load data/model
-# ============================================================
+
 @st.cache_data
 def load_training_data():
     return pd.read_csv(TRAINING_FILE)
@@ -88,9 +88,9 @@ def load_mappings():
     return symptoms, symptoms_dict, disease_mapping
 
 
-# ============================================================
+
 # Helper functions
-# ============================================================
+
 def clean_value(value):
     if pd.isna(value):
         return ""
@@ -166,9 +166,9 @@ def predict_disease(model, selected_symptoms, symptoms_dict, disease_mapping):
     return disease_mapping[encoded_prediction]
 
 
-# ============================================================
+
 # Load everything
-# ============================================================
+
 try:
     dataset = load_training_data()
     model = load_model()
@@ -183,9 +183,9 @@ except Exception as e:
     st.stop()
 
 
-# ============================================================
+
 # Styling
-# ============================================================
+
 st.markdown(
     """
     <style>
@@ -215,9 +215,9 @@ st.markdown(
 )
 
 
-# ============================================================
+
 # Header
-# ============================================================
+
 st.markdown(
     '<div class="main-title">🩺 Medicine Recommendation System</div>',
     unsafe_allow_html=True,
@@ -227,9 +227,9 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ============================================================
+
 # Sidebar
-# ============================================================
+
 with st.sidebar:
     st.header("About the System")
     st.write(
@@ -245,9 +245,9 @@ with st.sidebar:
     st.write("3. Review the generated information.")
 
 
-# ============================================================
+
 # Symptom selection
-# ============================================================
+
 st.subheader("🔎 Select Your Symptoms")
 
 selected_symptoms = st.multiselect(
@@ -263,9 +263,9 @@ predict_button = st.button(
 )
 
 
-# ============================================================
+
 # Prediction
-# ============================================================
+
 if predict_button:
     if not selected_symptoms:
         st.warning("Please select at least one symptom before predicting.")
@@ -346,9 +346,9 @@ if predict_button:
             st.info("No workout information was found.")
 
 
-# ============================================================
+
 # Medical disclaimer
-# ============================================================
+
 st.divider()
 
 
