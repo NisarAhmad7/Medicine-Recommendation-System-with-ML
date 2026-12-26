@@ -1,4 +1,3 @@
-
 FROM python:3.11-slim
 
 WORKDIR /app
@@ -22,4 +21,12 @@ EXPOSE 8501
 EXPOSE 8000
 
 # Start FastAPI and Streamlit
-CMD ["sh", "-c", "uvicorn api.main:app --host 0.0.0.0 --port 8000 & streamlit run app.py --server.address 0.0.0.0 --server.port 8501"]
+CMD ["bash", "-c", "\
+    uvicorn api.main:app --host 0.0.0.0 --port 8000 & \
+    api_pid=$!; \
+    streamlit run app.py --server.address 0.0.0.0 --server.port 8501 & \
+    ui_pid=$!; \
+    trap 'kill $api_pid $ui_pid 2>/dev/null || true' EXIT; \
+    wait -n $api_pid $ui_pid; \
+    exit 1 \
+"]
